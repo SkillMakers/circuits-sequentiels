@@ -1,0 +1,51 @@
+test_la_table_de_la_jk_suit_l_equation (test_sequentiel.TestBasculeJK.test_la_table_de_la_jk_suit_l_equation)
+Sur les 8 lignes : Q+ = J.Q barre + K barre.Q (maintien, mise a 0, mise a 1, basculement). ... ok
+test_rien_ne_change_sans_front (test_sequentiel.TestBasculeJK.test_rien_ne_change_sans_front)
+Sans front descendant, J = K = 1 ne fait rien : la bascule attend l'horloge. ... ok
+test_etat_interdit_q_egale_q_barre (test_sequentiel.TestBasculeRS.test_etat_interdit_q_egale_q_barre)
+S = R = 1 force les deux sorties a 0 : Q barre n'est plus l'inverse de Q. ... ok
+test_mise_a_1_puis_memorisation_puis_mise_a_0 (test_sequentiel.TestBasculeRS.test_mise_a_1_puis_memorisation_puis_mise_a_0)
+S met Q a 1, Q reste a 1 quand S retombe, R le remet a 0. ... ok
+test_relacher_r_avant_s_donne_un_etat_net (test_sequentiel.TestBasculeRS.test_relacher_r_avant_s_donne_un_etat_net)
+Si R retombe avant S, la bascule finit a Q = 1 et Q barre = 0. ... ok
+test_relacher_s_et_r_ensemble_fait_osciller (test_sequentiel.TestBasculeRS.test_relacher_s_et_r_ensemble_fait_osciller)
+Depuis l'etat interdit, relacher S et R au meme instant : Q change a chaque pas, sans fin. ... ok
+test_il_faut_une_valeur_par_pas_pour_chaque_entree (test_sequentiel.TestCircuit.test_il_faut_une_valeur_par_pas_pour_chaque_entree)
+Un stimulus trop court est refuse : sinon la fin du chronogramme serait inventee. ... ok
+test_les_parametres_absurdes_sont_refuses (test_sequentiel.TestCircuit.test_les_parametres_absurdes_sont_refuses)
+Une porte ET sans entree, une simulation de 0 pas, une horloge sans front : erreur au lieu d'un resultat faux. ... ok
+test_un_nom_de_bascule_deja_pris_ne_laisse_rien_a_moitie_enregistre (test_sequentiel.TestCircuit.test_un_nom_de_bascule_deja_pris_ne_laisse_rien_a_moitie_enregistre)
+Si Q barre est deja pris, Q n'est pas reserve non plus : le circuit reste coherent. ... ok
+test_un_signal_inconnu_est_refuse_a_la_simulation (test_sequentiel.TestCircuit.test_un_signal_inconnu_est_refuse_a_la_simulation)
+Le rebouclage est permis, mais une faute de frappe dans une source est detectee avant de simuler. ... ok
+test_une_bascule_d_sans_entree_d_est_refusee (test_sequentiel.TestCircuit.test_une_bascule_d_sans_entree_d_est_refusee)
+Une bascule mal cablee leve une erreur au lieu de fausser le chronogramme. ... ok
+test_asynchrone_modulo_10_affiche_10_pendant_2_pas (test_sequentiel.TestCompteurs.test_asynchrone_modulo_10_affiche_10_pendant_2_pas)
+La remise a zero n'agit qu'apres avoir vu 1010 : le compteur affiche dix, brievement. ... ok
+test_asynchrone_modulo_8_passe_par_6_etats_transitoires (test_sequentiel.TestCompteurs.test_asynchrone_modulo_8_passe_par_6_etats_transitoires)
+Sur un cycle, le compteur asynchrone affiche 6 valeurs fausses ; de 3 a 4, il passe par 2 puis 0. ... ok
+test_asynchrone_n_bits_n_moins_1_etats_transitoires (test_sequentiel.TestCompteurs.test_asynchrone_n_bits_n_moins_1_etats_transitoires)
+Sur le pire passage (0111...1 vers 1000...0), n - 1 etats transitoires et n pas de retard. ... ok
+test_le_detecteur_de_zero_s_allume_3_fois_au_lieu_d_une (test_sequentiel.TestCompteurs.test_le_detecteur_de_zero_s_allume_3_fois_au_lieu_d_une)
+NOR(Q2, Q1, Q0) sur le compteur asynchrone : 3 impulsions sur un cycle, une seule sur le synchrone. ... ok
+test_le_modulo_10_synchrone_revient_toujours_dans_le_cycle (test_sequentiel.TestCompteurs.test_le_modulo_10_synchrone_revient_toujours_dans_le_cycle)
+Depuis 10 a 15 (etats inutilises), le compteur retombe dans le cycle en un ou deux fronts. ... ok
+test_les_compteurs_synchrones_n_ont_aucun_etat_transitoire (test_sequentiel.TestCompteurs.test_les_compteurs_synchrones_n_ont_aucun_etat_transitoire)
+Modulo 8 et modulo 10 synchrones : la suite affichee est exactement 0, 1, 2, ... et rien d'autre. ... ok
+test_un_compteur_qui_part_d_une_valeur_quelconque_continue_de_compter (test_sequentiel.TestCompteurs.test_un_compteur_qui_part_d_une_valeur_quelconque_continue_de_compter)
+Le modulo 10 asynchrone lance a 5 passe par 6, 7, 8, 9 puis 0 : la remise a zero ne part pas au demarrage. ... ok
+test_un_etat_parasite_egal_a_la_valeur_suivante_reste_un_transitoire (test_sequentiel.TestCompteurs.test_un_etat_parasite_egal_a_la_valeur_suivante_reste_un_transitoire)
+Modulo 4 asynchrone sur 3 bits : de 3, il affiche un instant 2, 0, puis 4 avant que la remise a zero agisse. ... ok
+test_un_modulo_impossible_est_refuse (test_sequentiel.TestCompteurs.test_un_modulo_impossible_est_refuse)
+Modulo 20 sur 4 bits n'a pas de sens : erreur au lieu d'un compteur faux. ... ok
+test_d_qui_change_trop_pres_de_la_fermeture_fait_osciller_le_verrou (test_sequentiel.TestVerrouEtBasculeD.test_d_qui_change_trop_pres_de_la_fermeture_fait_osciller_le_verrou)
+D retombe 2 pas avant que H redescende : le verrou n'a pas le temps de se stabiliser, Q oscille. ... ok
+test_le_verrou_ignore_d_quand_h_vaut_0 (test_sequentiel.TestVerrouEtBasculeD.test_le_verrou_ignore_d_quand_h_vaut_0)
+H a 0 : le verrou garde sa valeur, meme si D change. ... ok
+test_le_verrou_recopie_une_impulsion_que_la_bascule_ignore (test_sequentiel.TestVerrouEtBasculeD.test_le_verrou_recopie_une_impulsion_que_la_bascule_ignore)
+Une impulsion de D pendant que H vaut 1 traverse le verrou ; la bascule D ne lit D qu'au front montant. ... ok
+
+----------------------------------------------------------------------
+Ran 23 tests in 0.041s
+
+OK
