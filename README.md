@@ -2,7 +2,10 @@
 
 Code de la vidéo **Circuits séquentiels : bascules et compteurs** de la chaîne
 [IT Skills Maker](https://www.youtube.com/@ItSkillsMaker), playlist « Architecture des ordinateurs : cours et exercices
-corrigés ». La vidéo sur les portes logiques et les circuits combinatoires :
+corrigés ».
+Vidéo : https://youtu.be/gWL5KLx3vJM
+
+La vidéo sur les portes logiques et les circuits combinatoires :
 [SkillMakers/portes-logiques](https://github.com/SkillMakers/portes-logiques).
 
 Un simulateur pas à pas, en Python pur. Chaque porte et chaque bascule a un délai d'un pas : c'est ce délai qui fait
